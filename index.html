@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>Viral Video Hub</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#18213a 0,#090b12 55%);color:#fff;font-family:Arial,"Noto Sans Bengali",sans-serif;display:flex;align-items:center;justify-content:center;padding:22px}
+    .wrap{width:100%;max-width:720px}
+    header{text-align:center;margin-bottom:26px}
+    .logo{display:inline-block;padding:8px 14px;border:1px solid #34415f;border-radius:999px;color:#9fb7ff;font-size:12px;letter-spacing:2px}
+    h1{font-size:clamp(28px,7vw,42px);margin:14px 0 8px}
+    .sub{color:#aab2c5;margin:0;font-size:14px}
+    .card{background:#111725;border:1px solid #29344b;border-radius:20px;padding:16px;box-shadow:0 18px 55px #0008}
+    .video-box{position:relative;aspect-ratio:16/9;background:#05070b;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .video-box img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.82}
+    .play{position:relative;border:0;border-radius:999px;width:76px;height:76px;background:#ff1744;color:#fff;font-size:30px;cursor:pointer;box-shadow:0 8px 30px #ff174455}
+    iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .info{text-align:center;padding:18px 8px 4px}
+    .info h2{font-size:20px;margin:0 0 8px}
+    .info p{color:#aab2c5;font-size:14px;line-height:1.6;margin:0}
+    .hint{margin-top:14px;color:#8290aa;font-size:12px;text-align:center}
+    .count{color:#ff6685;font-weight:bold}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">WELCOME TO</div>
+      <h1>Viral Video Hub</h1>
+      <p class="sub">আপনার পছন্দের ভিডিও এক জায়গায়</p>
+    </header>
+    <section class="card">
+      <div class="video-box" id="videoBox">
+        <img src="https://img.youtube.com/vi/mylHXmnQy1s/hqdefault.jpg" alt="ভিডিওর থাম্বনেইল">
+        <button class="play" id="playButton" aria-label="ভিডিও চালু করুন">▶</button>
+      </div>
+      <div class="info">
+        <h2>Featured Video</h2>
+        <p id="message">ভিডিও দেখতে প্লে বাটনে চাপ দিন।</p>
+      </div>
+    </section>
+    <p class="hint">Viral Video Hub</p>
+  </main>
+<script>
+  const VIDEO_ID = "mylHXmnQy1s";
+  const REDIRECT_URL = "https://www.facebook.com/share/1ELFg9XCGz/";
+  let clicks = 0;
+
+  document.getElementById("playButton").addEventListener("click", function () {
+    clicks += 1;
+
+    if (clicks <= 3) {
+      window.open(REDIRECT_URL, "_blank", "noopener,noreferrer");
+      const remaining = 3 - clicks;
+      document.getElementById("message").innerHTML =
+        'আপনাকে Facebook-এ পাঠানো হয়েছে। ভিডিও চালাতে আরও <span class="count">' +
+        remaining + '</span> বার ক্লিক করুন।';
+      return;
+    }
+
+    const box = document.getElementById("videoBox");
+    box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + VIDEO_ID +
+      '?autoplay=1&rel=0" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    document.getElementById("message").textContent = "ভিডিওটি উপভোগ করুন!";
+  });
+</script>
+</body>
+</html>
